@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { height: 100vh; overflow: hidden; }
+body { font-family: 'DM Sans', sans-serif; color: #FDF0D5; background: #001f30; }
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 0% 0%, rgba(193,18,31,.18) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 40% at 100% 100%, rgba(102,155,188,.14) 0%, transparent 50%);
+}
+#root { position: relative; z-index: 1; }
+::-webkit-scrollbar { width: 3px; height: 3px; }
+::-webkit-scrollbar-thumb { background: #ffffff18; border-radius: 3px; }
+
+@keyframes screenIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes livePulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+.screen-in { animation: screenIn .28s ease forwards; }
+.live-dot { width: 6px; height: 6px; border-radius: 50%; background: #2ecc71; flex-shrink: 0; animation: livePulse 2s ease-in-out infinite; }
+.dot-bg { background-image: radial-gradient(circle, rgba(124,58,237,.1) 1px, transparent 1px); background-size: 22px 22px; }
+
+.kpi-card {
+  background: linear-gradient(145deg, #003049, #003d5c);
+  border: 1px solid rgba(102,155,188,.3);
+  border-radius: 14px;
+  padding: 18px;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  box-shadow: 0 4px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(253,240,213,.05);
+  transition: all .3s;
+}
+.kpi-card:hover { border-color: #669BBC; box-shadow: 0 6px 28px rgba(193,18,31,.25), 0 4px 12px rgba(0,0,0,.4); }
+.kpi-glow { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .4s; }
+.kpi-card:hover .kpi-glow { opacity: 1; }
+.kpi-label { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: #48CAE4; margin-bottom: 8px; font-weight: 500; }
+.kpi-value { font-family: 'Bebas Neue', sans-serif; font-size: 2.4rem; letter-spacing: .05em; line-height: 1; margin-bottom: 6px; }
+.kpi-sub { font-size: 11px; }
+
+.panel {
+  background: #002d48;
+  border: 1px solid rgba(102,155,188,.2);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.4);
+  transition: all .2s;
+}
+.panel:hover { border-color: #669BBC; box-shadow: 0 4px 24px rgba(102,155,188,.12); }
+.panel-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.panel-title { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: #48CAE4; font-weight: 500; }
+.pill { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 99px; font-size: 10px; font-weight: 500; white-space: nowrap; }
+.trow { transition: background .15s; }
+.trow:hover { background: rgba(102,155,188,.07); }
+.grid4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+.grid3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.mb16 { margin-bottom: 16px; }
+.nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 0 7px 12px;
+  background: transparent;
+  border: none;
+  border-left: 2px solid transparent;
+  cursor: pointer;
+  transition: background .18s, color .18s;
+  text-align: left;
+}
+.nav-btn:hover { background: rgba(193,18,31,.08); }
+.icon-btn {
+  width: 30px; height: 30px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  background: transparent;
+  border: 1px solid rgba(102,155,188,.25);
+  cursor: pointer; color: #a8c4d4;
+  transition: background .18s; flex-shrink: 0;
+}
+.icon-btn:hover { background: rgba(102,155,188,.1); }
+.report-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px; border-radius: 8px;
+  background: rgba(0,48,73,.5);
+  border: 1px solid rgba(102,155,188,.2);
+  color: #a8c4d4; font-size: 12px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer; text-align: left;
+  transition: border-color .2s, color .2s;
+}
+.report-btn:hover { border-color: #669BBC; color: #FDF0D5; background: rgba(102,155,188,.1); }
